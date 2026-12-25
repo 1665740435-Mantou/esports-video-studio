@@ -1,17 +1,68 @@
 # Licensing and attribution
 
-**MIT applies only to the source files below.** Each has an SPDX header. The [MIT text](LICENSES/MIT.txt) uses the public account name `1665740435-Mantou` for the copyright notice.
+Copyright (c) 2026 1665740435-Mantou
+
+The copyright holder licenses the original project code in the files listed below under the [MIT License](LICENSES/MIT.txt), subject to the exclusions on this page. This includes earlier and newly added code, whether written directly or with AI assistance, to the extent the holder has the right to license it.
+
+The list applies even where a file has no SPDX header. A listed file can contain excluded material. Include the MIT copyright and permission notice with copies or substantial portions of the covered code. Preserve all existing notices.
+
+## Covered source files
+
+Paths are relative to the repository root. Only the listed paths are included.
+
+### Service, build and media processing
+
+- [`start.mjs`](start.mjs)
+- [`studio/build.mjs`](studio/build.mjs)
+- [`studio/host.mjs`](studio/host.mjs)
+- [`studio/kinetics.mjs`](studio/kinetics.mjs)
+- [`studio/local-tools.mjs`](studio/local-tools.mjs)
+- [`studio/peaks.mjs`](studio/peaks.mjs)
+- [`studio/production.mjs`](studio/production.mjs)
+- [`studio/render.mjs`](studio/render.mjs)
+
+### Editor and preview
+
+- [`studio/boot.js`](studio/boot.js)
+- [`studio/bridge.js`](studio/bridge.js)
+- [`studio/core.js`](studio/core.js)
+- [`studio/frames.js`](studio/frames.js)
+- [`studio/motion.js`](studio/motion.js)
+- [`studio/ruler.js`](studio/ruler.js)
+- [`studio/sample.js`](studio/sample.js)
+- [`studio/start.js`](studio/start.js)
+- [`studio/storage.js`](studio/storage.js)
+- [`studio/workflow.js`](studio/workflow.js)
+
+### Interface structure and styles
+
+- [`studio/base.css`](studio/base.css)
+- [`studio/motion.css`](studio/motion.css)
+- [`studio/shell.html`](studio/shell.html)
+- [`studio/studio.css`](studio/studio.css)
+
+### Example program and tests
 
 - [`examples/export.mjs`](examples/export.mjs)
+- [`smoke.test.mjs`](smoke.test.mjs)
 - [`tests/media.test.mjs`](tests/media.test.mjs)
 
-This is the complete list for this revision. Only original contributions that the holder is entitled to license are covered. Everything else retains its existing terms. No license is added for unlisted files, data, artwork, fonts, marks or dependencies. An import or build step does not extend the grant. Preserve existing copyright notices.
+## Scope limits
 
-## Existing project and media
+Files outside the list receive no new license here. This includes the documentation, repository metadata, CI workflows and JSON configuration. Third-party and unverified external code, dependencies, data and fixtures, identity marks, fonts, artwork, images, audio, video and other media are excluded even when embedded in a listed file. MIT covers the test logic. Test inputs and generated media stay outside the grant.
 
-The existing workstation, including the modified host, tool discovery, workflow definitions, sample content and original smoke test, needs its own authorship record. No existing file is relicensed here. The example uses the host and cannot grant rights to the host itself.
+Imports, builds and bundled copies do not extend this grant. Existing licenses and copyright notices continue to apply. No trademark or endorsement rights are granted.
 
-Keep `preview/start.png` and `preview/workflow.png` separate pending screenshot, branding and artwork clearance. The example generates a geometric test card and silence at runtime. Generated media, user projects, logos and any imported video, captions or recordings are outside this code grant. The CSS requests installed fonts including Microsoft YaHei UI and STZhongsong. No font files are supplied.
+## Workstation content and artwork
+
+The local server, tool discovery, workflow logic, preview and export implementations are covered. These items remain outside the grant even where they share a source file with that logic.
+
+- `studio/workflow.js` contains the `iconPaths` drawings. Their origin is unverified. The icon-rendering and workflow code is covered.
+- `studio/shell.html` embeds the workstation's brand SVG. The mark and brand identity are excluded.
+- `studio/motion.js` includes the scenery in `landscape()` and the sample content in `demoCues`. Exclude that illustration and demo data. The timeline, layer, seeking and playback logic is covered.
+- `studio/defaults.json` contains workflow data and bundled written material. It is excluded in full, along with `preview/start.png`, `preview/workflow.png`, project files, imported media, captions and generated test cards, audio and exports.
+
+The CSS references installed fonts such as Microsoft YaHei UI and STZhongsong. No font files are supplied.
 
 ## External software
 

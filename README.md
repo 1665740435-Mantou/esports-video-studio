@@ -2,7 +2,7 @@
 
 **A local workflow for planning, editing and reviewing esports videos.**
 
-**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+**[Source license and exclusions](LICENSING.md)** — MIT covers the listed editor, local service, export code and tests. Artwork, workflow data, recordings and external tools remain separate.
 
 ## Start a local workspace
 

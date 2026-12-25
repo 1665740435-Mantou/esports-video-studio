@@ -1,0 +1,9 @@
+{
+  "name": "esports-video-studio",
+  "private": true,
+  "scripts": {
+    "build": "node studio/build.mjs",
+    "start": "npm run build && node start.mjs",
+    "test": "npm run build && node --test smoke.test.mjs"
+  }
+}

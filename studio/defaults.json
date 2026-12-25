@@ -1,0 +1,723 @@
+{
+  "pipeline": {
+    "version": 5,
+    "models": [
+      {
+        "id": "gpt",
+        "name": "GPT",
+        "color": "#1f6feb",
+        "strict": true,
+        "cli": "codex",
+        "tool": "Codex"
+      },
+      {
+        "id": "claude",
+        "name": "Claude",
+        "color": "#c96442",
+        "strict": false,
+        "cli": "claude",
+        "tool": "Claude Code"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini",
+        "color": "#7c4dff",
+        "strict": false,
+        "cli": "agy",
+        "tool": "Antigravity CLI (agy)"
+      }
+    ],
+    "seats": [
+      {
+        "id": "human",
+        "name": "Creator",
+        "brief": "Choose the story and approve the script, recording and final cut."
+      },
+      {
+        "id": "anchor",
+        "name": "Research lead",
+        "brief": "List every claim in the outline and assign a stable reference ID."
+      },
+      {
+        "id": "research",
+        "name": "Fact checker",
+        "brief": "Verify each reference against the original interview, box score or VOD."
+      },
+      {
+        "id": "drafter",
+        "name": "First draft author",
+        "brief": "Write the first narration pass from the approved outline and verified facts."
+      },
+      {
+        "id": "factcheck",
+        "name": "Factual reviewer",
+        "brief": "Compare the draft with the evidence sheet one claim at a time."
+      },
+      {
+        "id": "polisher",
+        "name": "Script editor",
+        "brief": "Read each line aloud and shorten awkward phrasing."
+      },
+      {
+        "id": "finalcheck",
+        "name": "Final reviewer",
+        "brief": "Recheck changed lines against the evidence sheet."
+      },
+      {
+        "id": "learner",
+        "name": "Story analyst",
+        "brief": "Compare the draft and final script. Record one decision to reuse next time."
+      },
+      {
+        "id": "aligner",
+        "name": "Timing editor",
+        "brief": "Reuse valid timing data and realign only changed lines."
+      },
+      {
+        "id": "planner",
+        "name": "Asset editor",
+        "brief": "Match each narration beat to footage and an exact source time."
+      },
+      {
+        "id": "collector",
+        "name": "Media librarian",
+        "brief": "Gather cleared media for the shot list and record its origin."
+      },
+      {
+        "id": "sfx",
+        "name": "Sound editor",
+        "brief": "Record the start and end of each approved cue."
+      },
+      {
+        "id": "briefer",
+        "name": "Coordinator",
+        "brief": "Prepare a shot-by-shot handoff with source IDs, frame ranges and review notes."
+      },
+      {
+        "id": "producer",
+        "name": "Production",
+        "brief": "Build a short sequence with representative material and timing. Use the approved sample and render a separate version."
+      },
+      {
+        "id": "reviewer",
+        "name": "Reviewer",
+        "brief": "Watch the actual export and describe each change with its frame range."
+      },
+      {
+        "id": "retro",
+        "name": "Retrospective",
+        "brief": "Choose one issue from the review log and turn it into a check for the next episode."
+      }
+    ],
+    "phases": [
+      {
+        "id": "p1",
+        "name": "Pitch"
+      },
+      {
+        "id": "p2",
+        "name": "Script"
+      },
+      {
+        "id": "pS",
+        "name": "Segments"
+      },
+      {
+        "id": "p3",
+        "name": "Voiceover"
+      },
+      {
+        "id": "p4",
+        "name": "Preview"
+      },
+      {
+        "id": "p5",
+        "name": "Assets"
+      },
+      {
+        "id": "p6",
+        "name": "Production"
+      },
+      {
+        "id": "p7",
+        "name": "Retrospective"
+      }
+    ],
+    "stages": [
+      {
+        "id": "s1",
+        "phase": "p1",
+        "name": "Pitch",
+        "seat": "human",
+        "goal": "State the question that makes the play worth revisiting.",
+        "inputs": [],
+        "outputs": [
+          "02_Script/Pitch.md"
+        ],
+        "standards": [],
+        "checks": [
+          "One clear question",
+          "Audience and format identified"
+        ],
+        "suggest": [],
+        "countHint": null
+      },
+      {
+        "id": "s2a",
+        "phase": "p2",
+        "name": "Outline",
+        "seat": "human",
+        "goal": "Organize the argument around the decisions the viewer can see.",
+        "inputs": [
+          "02_Script/Pitch.md"
+        ],
+        "outputs": [
+          "02_Script/Outline.md"
+        ],
+        "standards": [],
+        "checks": [
+          "Each section has a purpose",
+          "Mark the claims that need evidence"
+        ],
+        "suggest": [],
+        "countHint": null
+      },
+      {
+        "id": "s2k",
+        "phase": "p2",
+        "name": "Research plan",
+        "seat": "anchor",
+        "goal": "List every claim in the outline and assign a stable reference ID.",
+        "inputs": [
+          "02_Script/Pitch.md",
+          "02_Script/Outline.md"
+        ],
+        "outputs": [
+          "01_Facts/Reference points.md"
+        ],
+        "standards": [
+          "Approved references.md"
+        ],
+        "checks": [
+          "Include game number, player and timestamp when available",
+          "Separate confirmed details from open questions"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": null
+      },
+      {
+        "id": "s2b",
+        "phase": "p2",
+        "name": "Fact check",
+        "seat": "research",
+        "goal": "Verify each reference against the original interview, box score or VOD.",
+        "inputs": [
+          "02_Script/Outline.md",
+          "01_Facts/Reference points.md"
+        ],
+        "outputs": [
+          "01_Facts/facts.csv",
+          "01_Facts/Source list.md"
+        ],
+        "standards": [
+          "Approved references.md"
+        ],
+        "checks": [
+          "Link each claim to its source",
+          "Explain any conflicts between sources"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "anchorFrom": {
+          "file": "01_Facts/Reference points.md",
+          "re": "Total \\s*(\\d+)\\s*An anchor",
+          "tpl": "Logo list {n} An anchor. The anchor cover must be listed separately {n}  items"
+        },
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps."
+      },
+      {
+        "id": "s2c",
+        "phase": "p2",
+        "name": "First draft",
+        "seat": "drafter",
+        "goal": "Write the first narration pass from the approved outline and verified facts.",
+        "inputs": [
+          "02_Script/Outline.md",
+          "01_Facts/facts.csv"
+        ],
+        "outputs": [
+          "02_Script/01_First draft.md"
+        ],
+        "standards": [
+          "Style guide.md",
+          "Approved references.md"
+        ],
+        "checks": [
+          "Use specific gameplay details",
+          "Keep commentary distinct from quotations"
+        ],
+        "suggest": [],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps."
+      },
+      {
+        "id": "s2d",
+        "phase": "p2",
+        "name": "Source review",
+        "seat": "factcheck",
+        "goal": "Compare the draft with the evidence sheet one claim at a time.",
+        "inputs": [
+          "02_Script/01_First draft.md",
+          "01_Facts/facts.csv"
+        ],
+        "outputs": [
+          "02_Script/02_Review report.md",
+          "02_Script/02_Review draft.md"
+        ],
+        "standards": [
+          "Approved references.md"
+        ],
+        "checks": [
+          "Check names, numbers and patch context",
+          "List any corrections with their source IDs"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps."
+      },
+      {
+        "id": "s2e",
+        "phase": "p2",
+        "name": "Script edit",
+        "seat": "polisher",
+        "goal": "Read each line aloud and shorten awkward phrasing.",
+        "inputs": [
+          "02_Script/02_Review draft.md"
+        ],
+        "outputs": [
+          "02_Script/03_Edited script.md"
+        ],
+        "standards": [
+          "Style guide.md",
+          "Approved references.md"
+        ],
+        "checks": [
+          "Keep quotes intact",
+          "Retain the scope and certainty of the source"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps."
+      },
+      {
+        "id": "s2f",
+        "phase": "p2",
+        "name": "Author pass",
+        "seat": "human",
+        "goal": "Review the phrasing in your own voice.",
+        "inputs": [
+          "02_Script/03_Edited script.md"
+        ],
+        "outputs": [
+          "02_Script/04_Author draft.md"
+        ],
+        "standards": [],
+        "checks": [
+          "Flag unclear transitions",
+          "Check that the opening question pays off"
+        ],
+        "suggest": [],
+        "countHint": null
+      },
+      {
+        "id": "s2g",
+        "phase": "p2",
+        "name": "Final checks",
+        "seat": "finalcheck",
+        "goal": "Recheck changed lines against the evidence sheet.",
+        "inputs": [
+          "02_Script/04_Author draft.md",
+          "01_Facts/facts.csv"
+        ],
+        "outputs": [
+          "02_Script/05_Final checks.md"
+        ],
+        "standards": [
+          "Approved references.md"
+        ],
+        "checks": [
+          "Confirm player IDs and scores",
+          "Resolve outstanding comments"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps."
+      },
+      {
+        "id": "s2h",
+        "phase": "p2",
+        "name": "Script lock",
+        "seat": "human",
+        "goal": "Save the approved version for recording and editing.",
+        "inputs": [
+          "02_Script/04_Author draft.md",
+          "02_Script/05_Final checks.md"
+        ],
+        "outputs": [
+          "02_Script/Final script.md"
+        ],
+        "standards": [],
+        "checks": [
+          "Use a clear version identifier",
+          "Keep earlier drafts intact"
+        ],
+        "suggest": [],
+        "countHint": null
+      },
+      {
+        "id": "s2i",
+        "phase": "p2",
+        "name": "Writing notes",
+        "seat": "learner",
+        "goal": "Compare the draft and final script. Record one decision to reuse next time.",
+        "inputs": [
+          "02_Script/03_Edited script.md",
+          "02_Script/04_Author draft.md"
+        ],
+        "outputs": [
+          "08_Retrospective/Writing notes.md"
+        ],
+        "standards": [
+          "Style guide.md",
+          "Approved references.md"
+        ],
+        "checks": [
+          "Cite the original line",
+          "Explain why the revision helped"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": null
+      },
+      {
+        "id": "s3s",
+        "phase": "pS",
+        "name": "Segments",
+        "seat": "human",
+        "special": "split",
+        "goal": "Group the approved narration into editable sections.",
+        "inputs": [
+          "02_Script/Final script.md"
+        ],
+        "outputs": [],
+        "standards": [],
+        "checks": [
+          "Keep a stable ID for each section",
+          "Check the transitions between sections"
+        ],
+        "suggest": [],
+        "countHint": null
+      },
+      {
+        "id": "s3a",
+        "phase": "p3",
+        "name": "Record",
+        "seat": "human",
+        "goal": "Record or import the approved voiceover for each segment.",
+        "inputs": [
+          "02_Script/Final script.md"
+        ],
+        "outputs": [
+          "03_Voiceover/"
+        ],
+        "standards": [],
+        "checks": [
+          "Match takes to the script",
+          "Note alternate readings"
+        ],
+        "suggest": [],
+        "countHint": null,
+        "perSeg": true
+      },
+      {
+        "id": "s3b",
+        "phase": "p3",
+        "name": "Align",
+        "seat": "aligner",
+        "goal": "Reuse valid timing data and realign only changed lines.",
+        "inputs": [
+          "03_Voiceover/",
+          "02_Script/Final script.md"
+        ],
+        "outputs": [
+          "03_Voiceover/Narration timeline.json",
+          "03_Voiceover/Narration.srt"
+        ],
+        "standards": [],
+        "checks": [
+          "Check the opening, midpoint and final cue",
+          "Leave deliberate pauses clear"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s4",
+        "phase": "p4",
+        "name": "Sample cut",
+        "seat": "producer",
+        "goal": "Build a short sequence with representative material and timing.",
+        "inputs": [
+          "03_Voiceover/Narration timeline.json",
+          "04_Assets/"
+        ],
+        "outputs": [
+          "07_Output/Preview/"
+        ],
+        "standards": [
+          "Motion and layout.md"
+        ],
+        "checks": [
+          "Check readability at delivery size",
+          "Save the approved layout and timing"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "segInputs": "first"
+      },
+      {
+        "id": "s5",
+        "phase": "p5",
+        "name": "Shot list",
+        "seat": "planner",
+        "goal": "Match each narration beat to footage and an exact source time.",
+        "inputs": [
+          "02_Script/Final script.md",
+          "03_Voiceover/Narration timeline.json",
+          "01_Facts/facts.csv"
+        ],
+        "outputs": [
+          "04_Assets/Asset list.csv"
+        ],
+        "standards": [
+          "Motion and layout.md"
+        ],
+        "checks": [
+          "Keep game time and VOD time separate",
+          "Mark gaps in coverage"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s6a",
+        "phase": "p5",
+        "name": "Collect media",
+        "seat": "collector",
+        "goal": "Gather cleared media for the shot list and record its origin.",
+        "inputs": [
+          "04_Assets/Asset list.csv"
+        ],
+        "outputs": [
+          "04_Assets/Video/",
+          "04_Assets/Images/",
+          "04_Assets/Link.md"
+        ],
+        "standards": [],
+        "checks": [
+          "Confirm source and rights",
+          "Check clip boundaries and avoid duplicate action"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s6b",
+        "phase": "p5",
+        "name": "Sound cues",
+        "seat": "sfx",
+        "goal": "Record the start and end of each approved cue.",
+        "inputs": [
+          "02_Script/Final script.md",
+          "03_Voiceover/Narration timeline.json"
+        ],
+        "outputs": [
+          "05_Sound/Sound cues.csv"
+        ],
+        "standards": [
+          "Motion and layout.md"
+        ],
+        "checks": [
+          "Check the cue against the picture",
+          "Keep dialogue intelligible"
+        ],
+        "suggest": [
+          "gemini"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s7",
+        "phase": "p6",
+        "name": "Brief",
+        "seat": "briefer",
+        "goal": "Prepare a shot-by-shot handoff with source IDs, frame ranges and review notes.",
+        "inputs": [
+          "02_Script/Final script.md",
+          "03_Voiceover/Narration timeline.json",
+          "04_Assets/Asset list.csv",
+          "05_Sound/Sound cues.csv"
+        ],
+        "outputs": [
+          "06_studio/Production brief.md"
+        ],
+        "standards": [
+          "Motion and layout.md",
+          "Quality checks.md"
+        ],
+        "checks": [
+          "Link to approved material",
+          "Separate locked elements from changes"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s8a",
+        "phase": "p6",
+        "name": "Edit",
+        "seat": "producer",
+        "goal": "Use the approved sample and render a separate version.",
+        "inputs": [
+          "06_studio/Production brief.md"
+        ],
+        "outputs": [
+          "07_Output/Segments/"
+        ],
+        "standards": [
+          "Motion and layout.md",
+          "Quality checks.md"
+        ],
+        "checks": [
+          "Keep the project editable",
+          "Check frames on both sides of every cut"
+        ],
+        "suggest": [
+          "gpt"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s8b",
+        "phase": "p6",
+        "name": "Review",
+        "seat": "reviewer",
+        "goal": "Watch the actual export and describe each change with its frame range.",
+        "inputs": [
+          "07_Output/Segments/",
+          "06_studio/Production brief.md"
+        ],
+        "outputs": [
+          "07_Output/Review log.md"
+        ],
+        "standards": [
+          "Motion and layout.md"
+        ],
+        "checks": [
+          "Review captions, timing and score displays",
+          "Verify that unaffected shots stayed intact"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": "Compare the expected and delivered item counts. Explain any gaps.",
+        "perSeg": true
+      },
+      {
+        "id": "s9",
+        "phase": "p7",
+        "name": "Retrospective",
+        "seat": "retro",
+        "goal": "Choose one issue from the review log and turn it into a check for the next episode.",
+        "inputs": [
+          "07_Output/Review log.md",
+          "08_Retrospective/Writing notes.md"
+        ],
+        "outputs": [
+          "08_Retrospective/Retrospective.md"
+        ],
+        "standards": [],
+        "checks": [
+          "Record the evidence and the fix",
+          "Distinguish one-off choices from reusable rules"
+        ],
+        "suggest": [
+          "claude"
+        ],
+        "countHint": null,
+        "segInputs": "all"
+      }
+    ],
+    "projectFolders": [
+      "01_Facts",
+      "02_Script",
+      "03_Voiceover",
+      "04_Assets/Video",
+      "04_Assets/Images",
+      "05_Sound",
+      "06_studio",
+      "07_Output/Preview",
+      "07_Output/Segments",
+      "08_Retrospective",
+      "Handoff"
+    ],
+    "parallelMax": 2,
+    "board": "Team board.md"
+  },
+  "files": {
+    "Project rules.md": "# Project rules\n\nKeep the approved narration and the original media separate from new edits. Verify new facts against primary sources. Identify which parts of a story are uncertain and ask for the smallest missing input. Use a local copy of the source material only within its permitted scope.\n",
+    "Quality checks.md": "# Quality checks\n\nCompare the brief with the actual files. For each item, give the file, timecode or frame number that supports your conclusion. Document unresolved issues and the next test. Reuse valid checks when the input has not changed.\n",
+    "Collaboration.md": "# Collaboration\n\nAssign one owner per deliverable. Share the current version, source list and decisions. Keep independent review separate from production. Compare changes against the same acceptance criteria.\n",
+    "Style guide.md": "# Style guide\n\nLead with a decision viewers can see. Use names and exact game situations. Separate direct quotes, reported speech and editorial interpretation. Remove claims that cannot be supported.\n",
+    "Approved references.md": "# Approved references\n\nRecord approved terms, nicknames and quotations here. Check each against its source and keep the intended meaning intact.\n",
+    "Motion and layout.md": "# Motion and layout\n\nEstablish context before the decisive play. Keep the clock, score, key actions and captions visible. Review the motion at playback speed and inspect the frames around each transition. Check the exported file for flashes, dropped frames and unexpected silence.\n",
+    "Roles/Research lead.md": "# Research lead\n\n## Research plan\n\nList every claim in the outline and assign a stable reference ID.\n\n- Include game number, player and timestamp when available\n- Separate confirmed details from open questions\n",
+    "Roles/Fact checker.md": "# Fact checker\n\n## Fact check\n\nVerify each reference against the original interview, box score or VOD.\n\n- Link each claim to its source\n- Explain any conflicts between sources\n",
+    "Roles/First draft author.md": "# First draft author\n\n## First draft\n\nWrite the first narration pass from the approved outline and verified facts.\n\n- Use specific gameplay details\n- Keep commentary distinct from quotations\n",
+    "Roles/Factual reviewer.md": "# Factual reviewer\n\n## Source review\n\nCompare the draft with the evidence sheet one claim at a time.\n\n- Check names, numbers and patch context\n- List any corrections with their source IDs\n",
+    "Roles/Script editor.md": "# Script editor\n\n## Script edit\n\nRead each line aloud and shorten awkward phrasing.\n\n- Keep quotes intact\n- Retain the scope and certainty of the source\n",
+    "Roles/Final reviewer.md": "# Final reviewer\n\n## Final checks\n\nRecheck changed lines against the evidence sheet.\n\n- Confirm player IDs and scores\n- Resolve outstanding comments\n",
+    "Roles/Story analyst.md": "# Story analyst\n\n## Writing notes\n\nCompare the draft and final script. Record one decision to reuse next time.\n\n- Cite the original line\n- Explain why the revision helped\n",
+    "Roles/Timing editor.md": "# Timing editor\n\n## Align\n\nReuse valid timing data and realign only changed lines.\n\n- Check the opening, midpoint and final cue\n- Leave deliberate pauses clear\n",
+    "Roles/Asset editor.md": "# Asset editor\n\n## Shot list\n\nMatch each narration beat to footage and an exact source time.\n\n- Keep game time and VOD time separate\n- Mark gaps in coverage\n",
+    "Roles/Media librarian.md": "# Media librarian\n\n## Collect media\n\nGather cleared media for the shot list and record its origin.\n\n- Confirm source and rights\n- Check clip boundaries and avoid duplicate action\n",
+    "Roles/Sound editor.md": "# Sound editor\n\n## Sound cues\n\nRecord the start and end of each approved cue.\n\n- Check the cue against the picture\n- Keep dialogue intelligible\n",
+    "Roles/Coordinator.md": "# Coordinator\n\n## Brief\n\nPrepare a shot-by-shot handoff with source IDs, frame ranges and review notes.\n\n- Link to approved material\n- Separate locked elements from changes\n",
+    "Roles/Production.md": "# Production\n\n## Sample cut\n\nBuild a short sequence with representative material and timing.\n\n- Check readability at delivery size\n- Save the approved layout and timing\n\n## Edit\n\nUse the approved sample and render a separate version.\n\n- Keep the project editable\n- Check frames on both sides of every cut\n",
+    "Roles/Reviewer.md": "# Reviewer\n\n## Review\n\nWatch the actual export and describe each change with its frame range.\n\n- Review captions, timing and score displays\n- Verify that unaffected shots stayed intact\n",
+    "Roles/Retrospective.md": "# Retrospective\n\n## Retrospective\n\nChoose one issue from the review log and turn it into a check for the next episode.\n\n- Record the evidence and the fix\n- Distinguish one-off choices from reusable rules\n"
+  },
+  "legacy": {}
+}

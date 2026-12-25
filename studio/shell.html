@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Video Studio · Video production and review</title>
+<meta name="description" content="Plan a story, align narration and review footage frame by frame. ">
+
+<!-- STYLE -->
+</head>
+<body>
+<header class="top">
+  <button type="button" class="brand" data-act="projects" title="Project management" aria-label="Project management">
+    <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#13483d"/><path d="M8 9h6v16H8zm9 0 10 8-10 8z" fill="#acffce"/><path d="M8 9h6l-6 6z" fill="white"/></svg>
+    <span>Video Studio</span>
+  </button>
+  <div class="proj" id="proj"></div>
+  <nav class="tabs" id="tabs" aria-label="Work View"></nav>
+  <div class="grow"></div>
+  <div id="tools" class="tools"></div>
+  <div class="utils">
+    <button type="button" id="saveBadge" data-act="projects" aria-label="Save Status and Project Backup"></button>
+    <button type="button" class="square" id="menuBtn" data-act="projects" title="Projects, backups and appearances" aria-label="Projects, backups and appearances"></button>
+  </div>
+</header>
+<div class="banner" id="banner" hidden></div>
+<div class="wrap" id="wrap"><main id="main"><p class="mu">Opening workstation…</p></main></div>
+<aside class="drawer" id="drawer" aria-label="Team board" aria-hidden="true" inert></aside>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="projectFile" accept=".json,application/json" hidden>
+<input type="file" id="attachFile" hidden multiple>
+<input type="file" id="mediaFile" accept="video/*,audio/*,image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="cueFile" accept=".json,.srt,.vtt" hidden>
+<!-- DATA -->
+<!-- APP -->
+</body>
+</html>

@@ -4,6 +4,10 @@
   "scripts": {
     "build": "node studio/build.mjs",
     "start": "npm run build && node start.mjs",
-    "test": "npm run build && node --test smoke.test.mjs"
+    "test": "npm run build && node --test smoke.test.mjs tests/media.test.mjs",
+    "example": "npm run build && node examples/export.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
   }
 }

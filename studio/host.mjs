@@ -76,17 +76,22 @@ export async function createStudio({root=path.join(BASE,'workspace')}={}){
       await fs.mkdir(path.dirname(p),{recursive:true});
       const existing=await stat(p);
       if(expected===null&&existing)no('The same name file already exists. Please change the name. ',409);
-      if(append){await fs.appendFile(p,t);return true}
       const project=path.basename(p)==='project.json';
       let previous;
       if(existing&&(project||typeof expected==='string')) {
         previous=await read(p);
         if(typeof expected==='string'&&hash(previous)!==expected)no('The item has been changed elsewhere, and the current change is still being kept. Please export a backup before reloading. ',409);
       }else if(!existing&&typeof expected==='string') no('Original file moved. Export backup first. ',409);
+      if(append){
+        if(project)no('Save the whole project as JSON.')
+        if((existing?.size||0)+Buffer.byteLength(t)>24*1024*1024)no('Text exceeds 24 MB.',413)
+        await fs.appendFile(p,t)
+        return true
+      }
       if(project){
         let data;
         try{data=JSON.parse(t)}catch{no('Error in the format of the project file')}
-        if(!data.name||!data.stages||!Array.isArray(data.thread))no('Project data incomplete. ');
+        if(!data?.name||!data.stages||!Array.isArray(data.thread))no('Project data incomplete. ');
         if(previous&&previous!==t){
           const dir=path.dirname(p),bak=path.join(dir,'.history');
           if((await stat(bak))?.isSymbolicLink())no('Backup location cannot be a link. ');
@@ -188,7 +193,7 @@ export async function createStudio({root=path.join(BASE,'workspace')}={}){
       const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
       start=m?.[1]?Number(m[1]):Math.max(0,total-Number(m?.[2]));
       if(m?.[1]&&m?.[2])end=Math.min(end,Number(m[2]));
-      if(!m||!Number.isSafeInteger(start)||start<0||start>end){res.writeHead(416,{'Content-Range':'bytes */'+total});res.end();return}
+      if(!m||(!m[1]&&!m[2])||!Number.isSafeInteger(start)||start<0||start>end){res.writeHead(416,{'Content-Range':'bytes */'+total});res.end();return}
       h['Content-Range']='bytes '+start+'-'+end+'/'+total;
     }
     res.writeHead(req.headers.range?206:200,{...h,'Content-Length':end-start+1});
@@ -251,4 +256,3 @@ export async function createStudio({root=path.join(BASE,'workspace')}={}){
   },60000);guard.unref();
   return {origin,key,url:origin+'/#'+key,close,root};
 }
-

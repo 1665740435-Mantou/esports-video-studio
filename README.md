@@ -2,6 +2,32 @@
 
 **A local workflow for planning, editing and reviewing esports videos.**
 
+**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+
+## Start a local workspace
+
+Use Node.js 24 and npm. Windows is the tested desktop platform. Run the commands from the repository root.
+
+```
+npm ci --ignore-scripts
+npm test
+npm start
+```
+
+The tests build the HTML and run against disposable workspaces. Start prints a temporary loopback URL. Open the entire URL in a local browser and keep it private. Use Ctrl+C to stop. Projects live under `workspace/Projects/`. External AI execution is disabled.
+
+### Try a one-second export
+
+Install FFmpeg with libx264 and AAC support and ffprobe on PATH. Use a build supporting `-/filter_complex`. Install Chrome or Edge, or set `STUDIO_BROWSER` to the absolute executable path of a compatible Chrome Headless Shell. The locked playwright-core package supplies the driver. A browser binary is separate.
+
+```
+npm run example
+```
+
+[The example](examples/export.mjs) creates a synthetic card and silence in a temporary workspace, uploads it to the local service, reads the waveform, renders a caption and checks the saved recipe. Expect a 1920 × 1080 H.264 output with audio and `recipeFrames` equal to 24. The example deletes its temporary project when it ends.
+
+If the browser closes at launch, set `STUDIO_BROWSER` explicitly and retry. The editor and revision tests work without exporting. Use the generated HTML through the server so session and save checks are active.
+
 “Slow down the teamfight” gives an editor very little to work with. I built this workspace to tie a note to a precise frame range, explain why the shot matters and keep the rest of the cut intact.
 
 ![A sample mid-jungle story moving from pitch to research and script review](preview/workflow.png)
@@ -25,21 +51,6 @@ Two reviewers can start with the same file and save at different times. The [loc
 
 The [workflow](studio/workflow.js) connects 22 production steps, from the opening question through source verification, recording and retrospective. Each step has a goal, an owner and an acceptance checklist. The [timeline](studio/ruler.js) and [export code](studio/render.mjs) handle frame selection and sample cuts.
 
-## Run locally
+## Project notes
 
-Use Windows and Node.js 24. The core workspace uses built-in Node modules.
-
-```sh
-npm test
-npm start
-```
-
-Open the temporary local URL printed in the terminal. Keep that link private. Media analysis and export need FFmpeg and ffprobe. Some rendering paths also require Playwright and a Chromium browser.
-
-The public edition supports local file handoffs with external AI execution disabled. It includes no production footage or private project history.
-
----
-
-**More from my creator portfolio**
-
-[Mawo Match Insights](https://github.com/1665740435-Mantou/mawo-lol-insights) · [Orbit Desk Lab](https://github.com/1665740435-Mantou/orbit-desk-lab) · [Golden Path](https://github.com/1665740435-Mantou/golden-path) · [Nuomi Esports News](https://github.com/1665740435-Mantou/nuomi-esports-template) · [Esports Editing Skill](https://github.com/1665740435-Mantou/esports-profile-edit)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Version and roadmap](ROADMAP.md) · [Licensing and attribution](LICENSING.md)
